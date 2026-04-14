@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportRent Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://kit.fontawesome.com/9d1a86738f.js" crossorigin="anonymous"></script>
+</head>
+<body class="login-page">
+
+    <div id="login-container" class="login-card">
+        <div class="login-logo"><i class="fa-solid fa-dumbbell"></i></div>
+        <h1>SportRent Pro</h1>
+        <p class="subtitle">Sistema de Gestión de Alquiler Deportivo</p>
+
+        <div class="access-mode">
+            <p>Modo de Acceso</p>
+            <div class="mode-options">
+                <button type="button" id="mode-user" class="btn-mode active">
+                    <i class="fa-solid fa-user"></i> Usuario
+                </button>
+                <button type="button" id="mode-admin" class="btn-mode">
+                    <i class="fa-solid fa-shield-halved"></i> Admin
+                </button>
+            </div>
+        </div>
+
+        <form id="authForm">
+            <div class="input-group">
+                <label>Usuario</label>
+                <input type="text" id="username-input" placeholder="Ingrese su usuario" required>
+            </div>
+            <div class="input-group">
+                <label>Contraseña</label>
+                <input type="password" placeholder="Ingrese su contraseña" required>
+            </div>
+            <button type="submit" class="btn-login">Iniciar Sesión</button>
+        </form>
+    </div>
+
+    <div id="dashboard-view" style="display: none;">
+        <div class="app-layout">
+            <aside class="sidebar">
+                <div class="brand">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <div>
+                        <h2>SportRent Pro</h2>
+                        <small id="side-subtitle"></small>
+                    </div>
+                </div>
+                <nav class="nav-menu" id="dynamic-nav"></nav>
+            </aside>
+
+            <main class="main-content">
+                <header class="top-bar">
+                    <h2 id="view-title">Dashboard</h2>
+                    <div class="user-info">
+                        <div class="user-text">
+                            <span id="display-user-name"></span><br>
+                            <small id="display-user-role"></small>
+                        </div>
+                        <div class="avatar" id="avatar-circle"></div>
+                    </div>
+                </header>
+                <div id="interface-content"></div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const btnUser = document.getElementById('mode-user');
+        const btnAdmin = document.getElementById('mode-admin');
+        let currentMode = 'user'; // Por defecto iniciamos en usuario
+
+        // Cambiar selección visual
+        btnUser.onclick = () => {
+            currentMode = 'user';
+            btnUser.classList.add('active');
+            btnAdmin.classList.remove('active');
+        };
+
+        btnAdmin.onclick = () => {
+            currentMode = 'admin';
+            btnAdmin.classList.add('active');
+            btnUser.classList.remove('active');
+        };
+
+        // Lógica al iniciar sesión
+        document.getElementById('authForm').onsubmit = (e) => {
+            e.preventDefault();
+            const name = document.getElementById('username-input').value;
+            
+            document.getElementById('login-container').style.display = 'none';
+            document.getElementById('dashboard-view').style.display = 'block';
+            document.body.classList.remove('login-page');
+
+            document.getElementById('display-user-name').innerText = name;
+            document.getElementById('avatar-circle').innerText = name.charAt(0).toUpperCase();
+
+            const nav = document.getElementById('dynamic-nav');
+            const content = document.getElementById('interface-content');
+
+            if (currentMode === 'user') {
+                // VISTA USUARIO (Igual a tu imagen 1)
+                document.getElementById('display-user-role').innerText = "Usuario";
+                document.getElementById('side-subtitle').innerText = "Portal de Usuario";
+                nav.innerHTML = `
+                    <a href="#" class="active"><i class="fa-solid fa-house"></i> Inicio</a>
+                    <a href="#"><i class="fa-solid fa-box"></i> Catálogo</a>
+                    <a href="#"><i class="fa-solid fa-cart-shopping"></i> Mis Alquileres</a>`;
+                
+                content.innerHTML = `
+                    <div class="welcome-banner">
+                        <h1>¡Bienvenido, ${name}! 👋</h1>
+                        <p>Descubre el mejor equipamiento deportivo. Alquila, compra y disfruta.</p>
+                        <button class="btn-white">Explorar Catálogo</button>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card"><h3>5</h3><p>Equipos Disponibles</p></div>
+                        <div class="stat-card"><h3>8</h3><p>Artículos en Tienda</p></div>
+                    </div>`;
+            } else {
+                // VISTA ADMIN (Igual a tu imagen 2)
+                document.getElementById('display-user-role').innerText = "Admin Usuario";
+                document.getElementById('side-subtitle').innerText = "Gestión de Alquiler";
+                nav.innerHTML = `
+                    <a href="#" class="active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                    <a href="#"><i class="fa-solid fa-boxes-stacked"></i> Inventario</a>
+                    <a href="#"><i class="fa-solid fa-clipboard-list"></i> Alquileres</a>`;
+                
+                content.innerHTML = `
+                    <div class="admin-grid">
+                        <div class="a-card blue"><span>Total Equipos</span><h3>124</h3></div>
+                        <div class="a-card orange"><span>Alquileres Pendientes</span><h3>1</h3></div>
+                        <div class="a-card purple"><span>Alquileres en Curso</span><h3>3</h3></div>
+                        <div class="a-card green"><span>Alquileres Completados</span><h3>1</h3></div>
+                    </div>`;
+            }
+        };
+    </script>
+</body>
+</html>
